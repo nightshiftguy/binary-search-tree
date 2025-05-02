@@ -1,5 +1,5 @@
-import node from "./Node";
-import mergeSort from "./mergeSort"
+import node from "./Node.js";
+import mergeSort from "./mergeSort.js"
 
 export default function tree(initialData){
     initialData = mergeSort(initialData);
@@ -31,7 +31,7 @@ export default function tree(initialData){
 
     let root=buildTree(initialData);
 
-    function prettyPrint(node, prefix = "", isLeft = true){
+    function prettyPrint(node=root, prefix = "", isLeft = true){
         if (node === null) {
           return;
         }
