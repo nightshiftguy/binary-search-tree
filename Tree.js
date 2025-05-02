@@ -1,9 +1,35 @@
 import node from "./Node";
+import mergeSort from "./mergeSort"
 
-export default function tree(){
-    let root=node();
+export default function tree(initialData){
+    initialData = mergeSort(initialData);
+    initialData.filter((item, index)=>
+        initialData.indexOf(item) !== index
+    )
+        
+    function buildTree(values){
+        let start = 0;
+        let end = values.length-1;
+        let middle = (start+end)/2;
+        root = node(values[middle]);
+        if(start>=middle){
+            root.left=null;
+        }
+        else{
+            root.left=buildTree(values.slice(start,middle-1));
+        }
 
-    function buildTree(array){}
+        if(middle>=end){
+            root.right=null;
+        }
+        else{
+            root.right=buildTree(values.slice(middle+1,end))
+        }
+
+        return root;
+    }
+
+    let root=buildTree(initialData);
 
     function prettyPrint(node, prefix = "", isLeft = true){
         if (node === null) {
