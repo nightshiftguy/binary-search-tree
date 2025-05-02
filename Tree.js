@@ -3,30 +3,23 @@ import mergeSort from "./mergeSort.js"
 
 export default function tree(initialData){
     initialData = mergeSort(initialData);
-    initialData.filter((item, index)=>
-        initialData.indexOf(item) !== index
-    )
+    initialData = initialData.filter((item, index)=>initialData.indexOf(item) === index)
         
-    function buildTree(values){
-        let start = 0;
-        let end = values.length-1;
-        let middle = (start+end)/2;
-        root = node(values[middle]);
-        if(start>=middle){
-            root.left=null;
-        }
-        else{
-            root.left=buildTree(values.slice(start,middle-1));
-        }
-
-        if(middle>=end){
-            root.right=null;
-        }
-        else{
-            root.right=buildTree(values.slice(middle+1,end))
-        }
-
+    function buildTreeHelper(arr, start, end) {
+        if (start > end) return null;
+    
+        let mid = Math.floor((start+end) / 2);
+    
+        let root = node(arr[mid]);
+    
+        root.left = buildTreeHelper(arr, start, mid - 1);
+        root.right = buildTreeHelper(arr, mid + 1, end);
+    
         return root;
+    }
+
+    function buildTree(arr) {
+        return buildTreeHelper(arr, 0, arr.length - 1);
     }
 
     let root=buildTree(initialData);

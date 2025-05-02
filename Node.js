@@ -1,4 +1,4 @@
-export default function node(value){
+export default function node(data){
     let left = null, right = null;
-    return {left, right, value}
+    return {left, right, data}
 }

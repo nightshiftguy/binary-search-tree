@@ -1,5 +1,5 @@
 function merge(left, right) {
-    let sortedArr = [];
+    let sortedArr = []
     while (left.length && right.length) {
       if (left[0] < right[0]) {
         sortedArr.push(left.shift())
