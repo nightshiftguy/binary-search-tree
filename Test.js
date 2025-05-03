@@ -11,3 +11,6 @@ testTree.prettyPrint()
 console.log("Remove 3:")
 testTree.deleteItem(3);
 testTree.prettyPrint()
+
+console.log("find 1:")
+testTree.prettyPrint(testTree.find(1))

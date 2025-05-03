@@ -94,7 +94,24 @@ export default function tree(initialData){
       deleteItemHelper(root, value)
     }
 
-    function find(value){}
+    function findHelper(value, currentNode){
+      if(currentNode === null){
+        return;
+      } 
+      else if(currentNode.data === value){
+        return currentNode;
+      }
+      else if(currentNode.data < value){
+        return findHelper(value, currentNode.right)
+      } 
+      else if(currentNode.data > value){
+        return findHelper(value, currentNode.left)
+      }
+    }
+
+    function find(value){
+      return findHelper(value, root);
+    }
 
     function levelOrder(callback){}
 
