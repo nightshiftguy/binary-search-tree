@@ -60,7 +60,39 @@ export default function tree(initialData){
       insertHelper(value, root);
     }
 
-    function deleteItem(value){}
+    function getSuccessor(curr) {
+      curr = curr.right;
+      while (curr !== null && curr.left !== null) {
+          curr = curr.left;
+      }
+      return curr;
+    }
+    
+    function deleteItemHelper(currentNode, value) {
+      if (currentNode === null)
+          return currentNode;
+
+      if (currentNode.data > value) {
+          currentNode.left = deleteItemHelper(currentNode.left, value);
+      } else if (currentNode.data < value) {
+          currentNode.right = deleteItemHelper(currentNode.right, value);
+      } else {
+          if (currentNode.left === null) 
+              return currentNode.right;
+
+          if (currentNode.right === null) 
+            return currentNode.left;
+
+          let succ = getSuccessor(currentNode);
+          currentNode.data = succ.data;
+          currentNode.right = deleteItemHelper(currentNode.right, succ.data);
+      }
+      return currentNode;
+    }
+
+    function deleteItem(value){
+      deleteItemHelper(root, value)
+    }
 
     function find(value){}
 

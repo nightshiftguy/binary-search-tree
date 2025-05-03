@@ -1,7 +1,13 @@
 import tree from "./Tree.js";
 
+console.log("Create tree:")
 let testTree = tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 testTree.prettyPrint()
 
+console.log("Insert 2:")
 testTree.insert(2);
+testTree.prettyPrint()
+
+console.log("Remove 3:")
+testTree.deleteItem(3);
 testTree.prettyPrint()
