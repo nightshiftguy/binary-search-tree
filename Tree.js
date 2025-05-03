@@ -37,7 +37,28 @@ export default function tree(initialData){
         }
     }
 
-    function insert(value){}
+    function insertHelper(value, currentNode){
+      if(currentNode === null){
+        return node(value);
+      }
+
+      if(currentNode.data === value){
+        return currentNode;
+      }
+
+      if (value < currentNode.data){
+        currentNode.left = insertHelper(value, currentNode.left);
+      }
+        else if (value > currentNode.data){
+          currentNode.right = insertHelper(value, currentNode.right);
+        }
+
+      return currentNode;
+    }
+
+    function insert(value){
+      insertHelper(value, root);
+    }
 
     function deleteItem(value){}
 
