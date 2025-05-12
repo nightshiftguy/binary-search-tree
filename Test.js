@@ -14,3 +14,9 @@ testTree.prettyPrint()
 
 console.log("find 1:")
 testTree.prettyPrint(testTree.find(1))
+
+console.log("level order (BFS):")
+testTree.levelOrder((node)=>{console.log(node.data)});
+
+console.log("DFS - in order:")
+testTree.inOrder((node)=>{console.log(node.data)});
