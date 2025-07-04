@@ -159,9 +159,31 @@ function inOrder(callback){
  inOrderHelper(callback,root)
 }
 
-  function preOrder(callback){}
+function preOrderHelper(callback,node){
+  if(node===null){
+    return;
+  }
+  callback(node)
+  inOrderHelper(callback, node.left)
+  inOrderHelper(callback, node.right)
+}
 
-  function postOrder(callback){}
+  function preOrder(callback){
+    preOrderHelper(callback,root)
+  }
+
+  function postOrderHelper(callback,node){
+  if(node===null){
+    return;
+  }
+  inOrderHelper(callback, node.left)
+  inOrderHelper(callback, node.right)
+  callback(node)
+}
+
+  function postOrder(callback){
+    postOrderHelper(callback,root)
+  }
 
   function height(value){}
 
