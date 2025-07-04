@@ -20,3 +20,7 @@ testTree.levelOrder((node)=>{console.log(node.data)});
 
 console.log("DFS - in order:")
 testTree.inOrder((node)=>{console.log(node.data)});
+
+console.log(testTree.height(7))
+console.log(testTree.height(67))
+console.log(testTree.height(6345))

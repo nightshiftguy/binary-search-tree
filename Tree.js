@@ -185,7 +185,27 @@ function preOrderHelper(callback,node){
     postOrderHelper(callback,root)
   }
 
-  function height(value){}
+  function heightHelper(currentNode){
+    if(currentNode===null){
+      return null
+    }
+
+    let leftNodeHeight = heightHelper(currentNode.left)
+    if(!leftNodeHeight){
+      leftNodeHeight=0
+    }
+    let rightNodeHeight = heightHelper(currentNode.right)
+    if(!rightNodeHeight){
+      rightNodeHeight=0
+    }
+
+    return leftNodeHeight > rightNodeHeight ? leftNodeHeight+1 : rightNodeHeight+1;
+  }
+
+  function height(value){
+    let startNode = find(value)
+    return heightHelper(startNode)
+  }
 
   function depth(value){}
 
