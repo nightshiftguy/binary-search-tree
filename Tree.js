@@ -207,7 +207,24 @@ function preOrderHelper(callback,node){
     return heightHelper(startNode)
   }
 
-  function depth(value){}
+  function depth(value){
+    return depthHelper(value, root, 0);
+  }
+
+  function depthHelper(value, currentNode, depth){
+    if(currentNode === null){
+      return;
+    } 
+    else if(currentNode.data === value){
+      return depth;
+    }
+    else if(currentNode.data < value){
+      return depthHelper(value, currentNode.right, ++depth)
+    } 
+    else if(currentNode.data > value){
+      return depthHelper(value, currentNode.left, ++depth)
+    }
+  }
 
   function isBalanced(){}
 

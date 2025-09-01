@@ -21,6 +21,10 @@ testTree.levelOrder((node)=>{console.log(node.data)});
 console.log("DFS - in order:")
 testTree.inOrder((node)=>{console.log(node.data)});
 
-console.log(testTree.height(7))
-console.log(testTree.height(67))
-console.log(testTree.height(6345))
+console.log("height of 7: "+testTree.height(7))
+console.log("height of 67: "+testTree.height(67))
+console.log("height of 6345: "+testTree.height(6345))
+
+console.log("depth of 7: "+testTree.depth(7))
+console.log("depth of 67: "+testTree.depth(67))
+console.log("depth of 6345: "+testTree.depth(6345))
