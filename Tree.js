@@ -226,9 +226,35 @@ function preOrderHelper(callback,node){
     }
   }
 
-  function isBalanced(){}
+  function isBalanced(){
+    return isBalancedHelper(root);
+  }
 
-  function rebalance(){}
+  function isBalancedHelper(currentNode){
+    if(currentNode===null){
+      return true;
+    }
+
+    let heightLeft = heightHelper(currentNode.left);
+    let heightRight = heightHelper(currentNode.right);
+    let isBalanced
+
+    if(Math.abs(heightLeft - heightRight) > 1){
+      isBalanced=false
+    }else{
+      isBalanced=true
+    }
+
+    return isBalanced && isBalancedHelper(currentNode.left) && isBalancedHelper(currentNode.right)
+  }
+
+  function rebalance(){
+    if(!isBalanced()){
+      let treeData = []
+      inOrder((currentNode)=>{treeData.push(currentNode.data)});
+      root = buildTree(treeData);
+    }
+  }
   
   return {
       root,
